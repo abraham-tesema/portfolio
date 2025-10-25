@@ -1,0 +1,420 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #59D845;
+  --bg: #0b0b0b;
+  --card-bg: #121822;
+  --text: #ffffff;
+  --accent: tomato;
+  --shadow: rgba(89, 216, 69, 0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== FIXED STYLED NAVBAR ===== */
+nav.desktop-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(45, 34, 10, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  padding: 15px 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Navbar links */
+nav.desktop-nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+/* Hover underline effect */
+nav.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+nav.desktop-nav a:hover::after,
+nav.desktop-nav a.active::after {
+  width: 100%;
+}
+
+/* Active or hover color */
+nav.desktop-nav a:hover,
+nav.desktop-nav a.active {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Add top padding to page so content isn't hidden under fixed nav */
+body {
+  padding-top: 70px; /* creates space for the fixed navbar */
+}
+
+
+/* ===== HAMBURGER MENU ===== */
+.check {
+  display: none;
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 150;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.check span {
+  width: 28px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===== MOBILE MENU ===== */
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 220px;
+  height: 100vh;
+  background: var(--card-bg);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.8);
+  transition: left 0.3s ease;
+  z-index: 140;
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#menu-toggle:checked ~ .mobile-menu {
+  left: 0;
+}
+
+/* Navigation links inside mobile menu */
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mobile-nav a {
+  display: block;
+  width: 100%;
+  padding: 15px 25px;
+  color: #eeeeee;
+  font-weight: 600;
+  text-decoration: none; /* removes underline */
+  border-left: 4px solid transparent;
+  transition: color 0.3s ease, border-left-color 0.3s ease;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a.active {
+  color: var(--primary);
+  border-left-color: var(--primary);
+}
+
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 900px;
+  margin: 120px auto 80px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.content {
+  max-width: 450px;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--primary);
+}
+
+.animated-text {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-top: 10px;
+  animation: fadeSlideIn 2s forwards;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 15px 0;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--bg);
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 10px var(--shadow);
+}
+
+.btn:hover {
+  background: var(--bg);
+  color: var(--primary);
+  box-shadow: 0 0 20px var(--primary);
+}
+
+/* ===== SOCIAL ICONS ===== */
+.social {
+  margin-top: 20px;
+}
+
+.social a {
+  display: inline-flex;
+  margin-right: 15px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary);
+  justify-content: center;
+  align-items: center;
+  color: var(--primary);
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+/* ===== DUAL ROTATING BORDER WITH FADE TAIL ===== */
+.image-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #121822;
+  display: block;
+  position: relative;
+  z-index: 3;
+}
+
+/* Wrapper for rotating arcs */
+.rotating-border {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 232px;
+  height: 232px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Two opposing arcs with fading tail */
+.rotating-border::before,
+.rotating-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 160, 0, 1) 0deg,
+    rgba(0, 160, 0, 0.3) 30deg,
+    rgba(0, 160, 0, 0) 90deg,
+    transparent 360deg
+  );
+  mask: radial-gradient(circle, transparent 40%, black 72%);
+}
+
+/* Clockwise rotation */
+.rotating-border::before {
+  animation: rotate-cw 5s linear infinite;
+}
+
+/* Counterclockwise rotation (rotated 180°) */
+.rotating-border::after {
+  transform: rotate(180deg);
+  animation: rotate-ccw 5s linear infinite;
+}
+
+/* Rotation keyframes */
+@keyframes rotate-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Mobile version (scaled tighter) */
+@media screen and (max-width: 720px) {
+  .image-container {
+    width: 180px;
+    height: 180px;
+  }
+
+  .rotating-border {
+    top: -4px;
+    left: -4px;
+    width: 188px;
+    height: 188px;
+  }
+
+  .rotating-border::before,
+  .rotating-border::after {
+    background: conic-gradient(
+      from 0deg,
+      rgba(0, 160, 0, 1) 0deg,
+      rgba(0, 160, 0, 0.3) 30deg,
+      rgba(0, 160, 0, 0) 90deg,
+      transparent 360deg
+    );
+  }
+}
+/* ===== FIXED FOOTER ===== */
+/* ===== FIXED FOOTER ===== */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(65, 44, 34, 0.7);
+  color: #ccc;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+.footer strong {
+  color: #00a000;
+}
+
+/* Optional: reduce overlap on mobile */
+@media screen and (max-width: 720px) {
+  body {
+    padding-bottom: 50px; /* adds space so footer doesn't cover content */
+  }
+}
+
+/* ===== SECTION STYLES ===== */
+section {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+section:hover { transform: scale(1.02); }
+
+section h2 {
+  color: skyblue;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.skills-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.skills-list li {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+/* ===== PROJECT CARDS ===== */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: #1a1a1a;
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  box-shadow: 0 0 15px var(--primary);
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 60px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 720px) {
+  nav.desktop-nav { display: none; }
+  .check { display: flex; }
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .image-container {
+    width: 180px;
+    height: 180px;
+  }
+}
