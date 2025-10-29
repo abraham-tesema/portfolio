@@ -9,7 +9,12 @@
   --shadow: rgba(89, 216, 69, 0.4);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { 
+  box-sizing: 
+    border-box;
+  margin: 0;
+  padding: 0; 
+}
 
 body {
   font-family: 'Poppins', sans-serif;
@@ -19,7 +24,6 @@ body {
   scroll-behavior: smooth;
 }
 
-/* ===== FIXED STYLED NAVBAR ===== */
 nav.desktop-nav {
   position: fixed;
   top: 0;
@@ -37,7 +41,6 @@ nav.desktop-nav {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-/* Navbar links */
 nav.desktop-nav a {
   color: #ddd;
   text-decoration: none;
@@ -48,7 +51,6 @@ nav.desktop-nav a {
   position: relative;
 }
 
-/* Hover underline effect */
 nav.desktop-nav a::after {
   content: "";
   position: absolute;
@@ -65,20 +67,16 @@ nav.desktop-nav a.active::after {
   width: 100%;
 }
 
-/* Active or hover color */
 nav.desktop-nav a:hover,
 nav.desktop-nav a.active {
   color: var(--primary);
   transform: translateY(-2px);
 }
 
-/* Add top padding to page so content isn't hidden under fixed nav */
 body {
-  padding-top: 70px; /* creates space for the fixed navbar */
+  padding-top: 70px;
 }
 
-
-/* ===== HAMBURGER MENU ===== */
 .check {
   display: none;
   position: fixed;
@@ -98,8 +96,6 @@ body {
   transition: all 0.3s ease;
 }
 
-/* ===== MOBILE MENU ===== */
-/* ===== MOBILE MENU ===== */
 .mobile-menu {
   position: fixed;
   top: 0;
@@ -120,7 +116,6 @@ body {
   left: 0;
 }
 
-/* Navigation links inside mobile menu */
 .mobile-nav {
   display: flex;
   flex-direction: column;
@@ -133,7 +128,7 @@ body {
   padding: 15px 25px;
   color: #eeeeee;
   font-weight: 600;
-  text-decoration: none; /* removes underline */
+  text-decoration: none;
   border-left: 4px solid transparent;
   transition: color 0.3s ease, border-left-color 0.3s ease;
 }
@@ -145,7 +140,6 @@ body {
 }
 
 
-/* ===== CONTAINER ===== */
 .container {
   max-width: 900px;
   margin: 120px auto 80px;
@@ -204,7 +198,6 @@ p {
   box-shadow: 0 0 20px var(--primary);
 }
 
-/* ===== SOCIAL ICONS ===== */
 .social {
   margin-top: 20px;
 }
@@ -227,7 +220,6 @@ p {
   color: var(--bg);
 }
 
-/* ===== DUAL ROTATING BORDER WITH FADE TAIL ===== */
 .image-container {
   position: relative;
   width: 220px;
@@ -245,7 +237,6 @@ p {
   z-index: 3;
 }
 
-/* Wrapper for rotating arcs */
 .rotating-border {
   position: absolute;
   top: -6px;
@@ -256,7 +247,6 @@ p {
   z-index: 1;
 }
 
-/* Two opposing arcs with fading tail */
 .rotating-border::before,
 .rotating-border::after {
   content: "";
@@ -273,18 +263,16 @@ p {
   mask: radial-gradient(circle, transparent 40%, black 72%);
 }
 
-/* Clockwise rotation */
+
 .rotating-border::before {
   animation: rotate-cw 5s linear infinite;
 }
 
-/* Counterclockwise rotation (rotated 180°) */
 .rotating-border::after {
   transform: rotate(180deg);
   animation: rotate-ccw 5s linear infinite;
 }
 
-/* Rotation keyframes */
 @keyframes rotate-cw {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -295,7 +283,7 @@ p {
   to { transform: rotate(0deg); }
 }
 
-/* Mobile version (scaled tighter) */
+
 @media screen and (max-width: 720px) {
   .image-container {
     width: 180px;
@@ -320,8 +308,7 @@ p {
     );
   }
 }
-/* ===== FIXED FOOTER ===== */
-/* ===== FIXED FOOTER ===== */
+
 .footer {
   position: fixed;
   bottom: 0;
@@ -341,14 +328,13 @@ p {
   color: #00a000;
 }
 
-/* Optional: reduce overlap on mobile */
+
 @media screen and (max-width: 720px) {
   body {
     padding-bottom: 50px; /* adds space so footer doesn't cover content */
   }
 }
 
-/* ===== SECTION STYLES ===== */
 section {
   max-width: 900px;
   margin: 80px auto;
@@ -377,7 +363,6 @@ section h2 {
   color: var(--text);
 }
 
-/* ===== PROJECT CARDS ===== */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -398,14 +383,14 @@ section h2 {
   box-shadow: 0 0 15px var(--primary);
 }
 
-/* ===== DIVIDER ===== */
+
 .divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.1);
   margin: 60px 0;
 }
 
-/* ===== RESPONSIVE ===== */
+
 @media screen and (max-width: 720px) {
   nav.desktop-nav { display: none; }
   .check { display: flex; }
@@ -418,3 +403,4 @@ section h2 {
     height: 180px;
   }
 }
+
